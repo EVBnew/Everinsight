@@ -40,11 +40,12 @@ def get_token_from_url() -> str:
 
 
 def deny_access(portal_url: str, title: str = "Accès requis", msg: str = "") -> None:
-    st.warning("ðŸ”’ Accès restreint")
+    st.caption(f"ACCESS_GUARD_FILE={__file__}")
+    st.warning("ACCENT TEST: accès / l’application / vérification")
     st.subheader(title)
     if msg:
         st.write(msg)
-    st.link_button("ðŸ‘‰ Demander un accès", portal_url)
+    st.link_button("Demander un accès", portal_url)
     st.stop()
 
 
@@ -106,11 +107,10 @@ def enforce_access(portal_url: str, page_name: str = "") -> Dict[str, str]:
         deny_access(
             portal_url=portal_url,
             title="Accès requis",
-            msg="Pour tester lâ€™application, lâ€™accès se fait via EVERBOARDING (invitation / freemium).",
+            msg="Pour tester l’application, l’accès se fait via EVERBOARDING (invitation / freemium).",
         )
 
-    # Always validate on each page load (simple & safe)
-    with st.spinner("Vérification de lâ€™accès..."):
+    with st.spinner("Vérification de l’accès..."):
         ok, resp = validate_token_via_webhook(token)
 
     if not ok:
@@ -122,7 +122,6 @@ def enforce_access(portal_url: str, page_name: str = "") -> Dict[str, str]:
 
     email = (resp.get("email") or "").strip().lower()
 
-    # Log once per session per page
     key = f"logged_open__{page_name or 'unknown'}"
     if key not in st.session_state:
         log_event_via_webhook(
@@ -134,4 +133,3 @@ def enforce_access(portal_url: str, page_name: str = "") -> Dict[str, str]:
         st.session_state[key] = True
 
     return {"email": email}
-
