@@ -1,0 +1,27 @@
+﻿# Streamlit secrets
+.streamlit/secrets.toml
+
+# Local data / user files
+Data/
+data/
+temp_uploads/
+**/*.backup.json
+**/*.bak
+**/*.jpg
+**/*.jpeg
+**/*.png
+
+# Local archives
+z_sauvegarde/
+pages/_archive/
+
+# Tests / scratch
+test_api.py
+tests/
+
+# Python cache
+__pycache__/
+*.pyc
+
+everinsight-real/
+
